@@ -1,81 +1,106 @@
 <template>
-  <q-layout view="lHh Lpr lFf">
-    <q-header elevated>
+  <q-layout view="hHh Lpr lFf">
+    <q-header elevated class="bg-primary text-white">
       <q-toolbar>
-        <q-btn flat dense round icon="menu" aria-label="Menu" @click="toggleLeftDrawer" />
-
-        <q-toolbar-title> Quasar App </q-toolbar-title>
-
-        <div>Quasar v{{ $q.version }}</div>
+        <q-toolbar-title> Workouts </q-toolbar-title>
+        <q-space />
+        <q-input
+          dark
+          dense
+          standout
+          v-model="search"
+          input-class="text-right"
+          placeholder="Buscar..."
+        >
+          <template v-slot:append>
+            <q-icon name="search" />
+          </template>
+        </q-input>
       </q-toolbar>
     </q-header>
 
-    <q-drawer v-model="leftDrawerOpen" show-if-above bordered>
-      <q-list>
-        <q-item-label header> Essential Links </q-item-label>
-
-        <EssentialLink v-for="link in linksList" :key="link.title" v-bind="link" />
-      </q-list>
-    </q-drawer>
-
     <q-page-container>
-      <router-view />
+      <q-page class="q-pa-md">
+        <q-tabs
+          v-model="tab"
+          dense
+          class="text-grey"
+          active-color="primary"
+          indicator-color="primary"
+          align="left"
+        >
+          <q-tab name="workouts" label="Workouts" />
+          <q-tab name="mine" label="Mine" />
+          <q-tab name="programs" label="Programs" />
+        </q-tabs>
+
+        <q-separator />
+
+        <q-tab-panels v-model="tab" animated>
+          <q-tab-panel name="workouts">
+            <div class="text-h6 q-mb-md">Workouts</div>
+
+            <q-list bordered separator>
+              <q-item v-ripple clickable>
+                <q-item-section>
+                  <q-item-label>Legs - Quad focus</q-item-label>
+                </q-item-section>
+                <q-item-section top side>
+                  <div class="text-grey-8">
+                    <q-btn size="12px" flat dense round icon="more_vert">
+                      <q-menu>
+                        <q-list>
+                          <q-item clickable v-close-popup>
+                            <q-item-section class="flex row">
+                              <q-icon name="edit" />
+                              Edit
+                            </q-item-section>
+                          </q-item>
+                        </q-list>
+                      </q-menu>
+                    </q-btn>
+                  </div>
+                </q-item-section>
+                <q-item-section top side>
+                  <div class="text-grey-8">
+                    <q-btn-dropdown size="12px" flat dense round dropdown-icon="more_vert">
+                      <q-list>
+                        <q-item clickable v-close-popup>
+                          <q-item-section class="flex row">
+                            <q-icon name="edit" />
+                            Edit 2 asdjasdasd
+                          </q-item-section>
+                        </q-item>
+                      </q-list>
+                    </q-btn-dropdown>
+                  </div>
+                </q-item-section>
+              </q-item>
+            </q-list>
+          </q-tab-panel>
+
+          <q-tab-panel name="mine">
+            <div class="text-h6 q-mb-md">Mis Rutinas</div>
+            <p>Contenido de Mis Rutinas</p>
+          </q-tab-panel>
+
+          <q-tab-panel name="programs">
+            <div class="text-h6 q-mb-md">Programas</div>
+            <p>Contenido de Programas</p>
+          </q-tab-panel>
+        </q-tab-panels>
+      </q-page>
     </q-page-container>
   </q-layout>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import EssentialLink, { type EssentialLinkProps } from 'components/EssentialLink.vue';
 
-const linksList: EssentialLinkProps[] = [
-  {
-    title: 'Docs',
-    caption: 'quasar.dev',
-    icon: 'school',
-    link: 'https://quasar.dev',
-  },
-  {
-    title: 'Github',
-    caption: 'github.com/quasarframework',
-    icon: 'code',
-    link: 'https://github.com/quasarframework',
-  },
-  {
-    title: 'Discord Chat Channel',
-    caption: 'chat.quasar.dev',
-    icon: 'chat',
-    link: 'https://chat.quasar.dev',
-  },
-  {
-    title: 'Forum',
-    caption: 'forum.quasar.dev',
-    icon: 'record_voice_over',
-    link: 'https://forum.quasar.dev',
-  },
-  {
-    title: 'Twitter',
-    caption: '@quasarframework',
-    icon: 'rss_feed',
-    link: 'https://twitter.quasar.dev',
-  },
-  {
-    title: 'Facebook',
-    caption: '@QuasarFramework',
-    icon: 'public',
-    link: 'https://facebook.quasar.dev',
-  },
-  {
-    title: 'Quasar Awesome',
-    caption: 'Community Quasar projects',
-    icon: 'favorite',
-    link: 'https://awesome.quasar.dev',
-  },
-];
-
-const leftDrawerOpen = ref(false);
-
-function toggleLeftDrawer() {
-  leftDrawerOpen.value = !leftDrawerOpen.value;
-}
+const tab = ref('workouts');
+const search = ref('');
 </script>
+
+<style>
+/* Puedes añadir estilos personalizados aquí si lo necesitas */
+</style>
